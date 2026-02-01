@@ -1,0 +1,66 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    command: ["node", "dist/api.js"]
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+      MONGODB_URI: mongodb://mongodb:27017/web-crawler
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: ["node", "dist/worker.js"]
+    environment:
+      REDIS_URL: redis://redis:6379
+      MONGODB_URI: mongodb://mongodb:27017/web-crawler
+      RATE_LIMIT_MAX: 5
+      RATE_LIMIT_DURATION_MS: 1000
+      WORKER_CONCURRENCY: 3
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+
+  bull-board:
+    image: nauverse/bull-board
+    ports:
+      - "4000:3000"
+    environment:
+      REDIS_URL: redis://redis:6379
+      BULL_VERSION: bullmq
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

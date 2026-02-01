@@ -1,0 +1,43 @@
+{
+  "name": "web-crawler",
+  "version": "1.0.0",
+  "description": "Distributed web crawler with BullMQ, Redis, and MongoDB",
+  "type": "module",
+  "engines": {
+    "node": "24.13"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc",
+    "start:api": "node --env-file=.env dist/api.js",
+    "start:worker": "node --env-file=.env dist/worker.js",
+    "dev:api": "node --env-file=.env --import tsx src/api.ts",
+    "dev:worker": "node --env-file=.env --import tsx src/worker.ts",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "axios-retry": "^4.4.0",
+    "bullmq": "^5.20.0",
+    "cheerio": "^1.0.0",
+    "express": "^4.21.0",
+    "ioredis": "^5.4.0",
+    "mongoose": "^8.7.0",
+    "pino": "^10.3.0",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.19.7",
+    "eslint": "^9.39.2",
+    "tsup": "^8.5.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.54.0"
+  }
+}
