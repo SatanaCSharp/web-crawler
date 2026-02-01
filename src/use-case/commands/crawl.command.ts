@@ -1,5 +1,5 @@
 import type { CrawlerDeps, CommandProcessor } from '../../types';
-import type { CrawlJobData } from '../../queues/definitions/crawl.job-definition';
+import type { CrawlJobData } from '../../queues';
 import { fetchPage } from '../../services/page-fetcher.service';
 import { normalizeUrl, isAllowedDomain, resolveUrl } from '../../services/url-normalizer.service';
 import { parseHtml } from '../../services/html-parser.service';

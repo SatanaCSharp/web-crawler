@@ -14,7 +14,7 @@ const crawlJobDataSchemaAdapter: JobDefinition<CrawlJobData>['dataSchema'] = {
   validate(value: unknown) {
     try {
       const validated = crawlJobDataSchema.validateSync(value);
-      return { value: validated as CrawlJobData };
+      return { value: validated };
     } catch (err) {
       return { error: err };
     }
