@@ -30,6 +30,9 @@ Please design a solution that can run on multiple nodes, ensures a complete scan
 2. **Manual Allowed Domains** — allowed domains are manually configured; could be improved.
 3. **No subdomain matching** — e.g. `docs.example.com` is not allowed when only `example.com` is in allowed domains (could be improved by changing from strict domain match to “domain contained in” in `findByDomain`).
 4. **Strict domain handling** — links to other domains are not parsed and produce an error.
+5. **No precommit hooks** — no pre commit linting or prettier running scripts
+6. **No CI/CD adjusted** — no GitHub actions and adjusted cd flow
+7. **No auto testing** — there are no e2e, integration or/and unit-testing
 
 ---
 
