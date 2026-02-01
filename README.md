@@ -33,6 +33,7 @@ Please design a solution that can run on multiple nodes, ensures a complete scan
 5. **No precommit hooks** — no pre commit linting or prettier running scripts
 6. **No CI/CD adjusted** — no GitHub actions and adjusted cd flow
 7. **No auto testing** — there are no e2e, integration or/and unit-testing
+8. **Scalable run** — there is no scalable run now, but it could be fixed, running new instance worker, it could be deployed with k8s with autoscaling mode or use other orchestration mechanisms, like docker in swarm mode
 
 ---
 
